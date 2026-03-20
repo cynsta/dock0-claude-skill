@@ -1,62 +1,69 @@
 # Dock0 Claude Skill
 
-Official Claude Code skill for [Dock0](https://dock0.dev), the platform for deploying and monetizing MCP servers.
+Official Dock0 skill repository for Claude Code and other compatible agent-skills installers.
 
-## What Is Dock0?
+Dock0 is the platform for deploying and monetizing MCP servers. It gives MCP authors a managed endpoint, API keys, rate limiting, wallet billing, public listings, and Stripe-backed payouts without having to build their own access and billing layer.
 
-Dock0 helps MCP server authors ship production endpoints without building their own billing and access layer.
-
-With Dock0, you can:
-
-- connect an existing remote MCP server and put a managed paid proxy in front of it
-- deploy a stdio MCP server from GitHub onto Dock0-managed infrastructure
-- issue API keys for private access or let users create their own keys for public listings
-- charge per MCP call with wallet-based billing
-- earn payouts as a server author through Stripe Connect
-
-Relevant product links:
+Product links:
 
 - Website: [dock0.dev](https://dock0.dev)
 - Dashboard: [app.dock0.dev](https://app.dock0.dev)
-- Public directory: [app.dock0.dev/directory](https://app.dock0.dev/directory)
+- Directory: [app.dock0.dev/directory](https://app.dock0.dev/directory)
 
-## What This Repository Contains
+## What The Skill Covers
 
-This repository contains the official `SKILL.md` for Claude Code. Installing it gives Claude the right product-specific context, commands, and configuration patterns to help with:
+Installing this skill gives Claude product-specific guidance for:
 
-- deploying an MCP server on Dock0
-- monetizing an existing MCP server with per-call pricing
-- configuring API keys and public listings
-- wiring Dock0 endpoints into Claude Desktop, Claude Code, and Cursor
-- managing wallet balance, earnings, payouts, and deployment lifecycle actions
+- connecting an existing remote MCP server to Dock0
+- deploying a stdio MCP server from GitHub onto Dock0-managed infrastructure
+- setting per-call pricing and making deployments public
+- creating and rotating API keys
+- configuring Dock0 endpoints in Claude Desktop, Claude Code, and Cursor
+- managing wallet balance, earnings, payouts, environment variables, logs, and redeploys
 
-## Install In Claude Code
+## Install
 
-### macOS / Linux
+### Recommended: install with the skills CLI
+
+```bash
+npx skills add cynsta/dock0-claude-skill -g -a claude-code
+```
+
+To inspect available skills before installing:
+
+```bash
+npx skills add cynsta/dock0-claude-skill --list
+```
+
+### Manual install for Claude Code
+
+#### macOS / Linux
 
 ```bash
 mkdir -p ~/.claude/skills/dock0
-curl -fsSL https://raw.githubusercontent.com/cynsta/dock0-claude-skill/main/SKILL.md -o ~/.claude/skills/dock0/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/cynsta/dock0-claude-skill/main/skills/dock0/SKILL.md -o ~/.claude/skills/dock0/SKILL.md
 ```
 
-### Windows PowerShell
+#### Windows PowerShell
 
 ```powershell
 New-Item -ItemType Directory -Force -Path "$HOME\\.claude\\skills\\dock0" | Out-Null
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/cynsta/dock0-claude-skill/main/SKILL.md" -OutFile "$HOME\\.claude\\skills\\dock0\\SKILL.md"
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/cynsta/dock0-claude-skill/main/skills/dock0/SKILL.md" -OutFile "$HOME\\.claude\\skills\\dock0\\SKILL.md"
 ```
 
-After installation, ask Claude Code something like:
+## Example Prompts
 
 - `Deploy my MCP server on Dock0`
 - `Monetize my existing MCP server with Dock0`
 - `Help me configure a Dock0 MCP endpoint in Claude Code`
+- `Set up pricing and public access for my Dock0 deployment`
 
 ## Repository Layout
 
-- `SKILL.md`: the Claude Code skill definition and operating guide
+- `skills/dock0/SKILL.md`: the canonical Dock0 skill definition
 
 ## Notes
 
+- The skill uses the standard `SKILL.md` format with YAML frontmatter.
 - The skill assumes the `dock0` CLI is available when Claude needs to suggest or reference Dock0 CLI commands.
-- The repository is intentionally minimal so the skill can be consumed directly from GitHub raw content.
+- The repository is intentionally minimal so it works cleanly with GitHub-based skills installers and direct raw-file installation.
